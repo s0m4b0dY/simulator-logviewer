@@ -1,0 +1,29 @@
+[2026-12-17 14:10:15.983] [info] [thread 293749] [: ] Loaded VT45 library in linker namespace 1: /home/hryapusek/media/hard/work/radar/simulator/build/Debug/bin/dlls/libvt45.so
+[2026-12-17 14:10:15.984] [info] [thread 293749] [: ] Loaded ECL helper in linker namespace 1: /home/hryapusek/media/hard/work/radar/simulator/build/Debug/bin/shared/libecl.so
+[2026-12-17 14:10:15.984] [info] [thread 293749] [: ] Loaded WPIMU helper in linker namespace 1: /home/hryapusek/media/hard/work/radar/simulator/build/Debug/bin/shared/libwpimu.so
+[2026-12-17 14:10:15.984] [info] [thread 293749] [: ] Loaded autopilot library in linker namespace 1: /home/hryapusek/media/hard/work/radar/simulator/build/Debug/bin/dlls/libautopilot.so
+[2026-12-17 14:10:15.984] [debug] [thread 293749] [: ] [TELEMETRY_DEBUG] message sink initialized
+[2026-12-17 14:10:15.984] [info] [thread 293749] [: ] param_set_crit_alt set to -10000
+[2026-12-17 14:10:15.985] [info] [thread 293749] [: ] VT30 decorator created
+[2026-12-17 14:10:15.985] [trace] [thread 293749] [: ] Matlab step calculated: 0.01 s
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] BEGIN STEP
+[2026-12-17 14:10:15.988] [warning] [thread 293749] [: ] Battery voltage or calculator is not available yet
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] g_roll_setpoint: 0.000000
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] stabilizer_roll_get_setpoint: 0.000000
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] stabilizer_gx_get_setpoint: 0.000000
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] stabilizer_pitch_get_setpoint: 0.000000
+[2026-12-17 14:10:15.988] [trace] [thread 293749] [: ] Can't print full state: no telemetry available
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] manual 0 - left_servo: 0, right_servo: 0, rear_servo: 0, tail_servo: 0, eng_servo: 0
+[2026-12-17 14:10:15.988] [warning] [thread 293749] [: ] Battery voltage or calculator is not available yet
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] sig_Env_m_RadioAlt: -0
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] sig_AP_rads_Gyroscope[0]: 3.624437434796301e-05
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] sig_AP_rad_EulerAnglesData()[0]: 0
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] m_matlab->adapter().sig_AP_ms2_Accelerator()[0]: 0
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] sig_Env_ms_HeliSpeedBodyWind: 0, 0, 0
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] sig_Heli_N_Ff: -0, -0, -0
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] sig_Heli_N_Fg: 0, 0, 294.57991792255416
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] sig_Heli_N_Fmf: -0, 0, -0
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] sig_Heli_N_Ftr: 0, -0, 0
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] sig_Heli_N_TotalForce: 0, 0, 0
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] sig_Heli_N_TotalMoment: 0, 0, 0
+[2026-12-17 14:10:15.988] [debug] [thread 293749] [: ] END STEP

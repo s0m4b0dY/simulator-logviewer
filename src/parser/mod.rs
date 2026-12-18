@@ -1,2 +1,2 @@
-mod parser;
-mod file_parser;
+pub mod parser;
+pub mod file_parser;

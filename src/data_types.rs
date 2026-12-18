@@ -1,10 +1,16 @@
 use std::collections::BTreeMap;
 
-pub struct Signal {
-    pub samples: Vec<Option<f64>>,
+pub type SignalValue = Vec<f64>;
+
+pub mod rows {
+    #[derive(Default)]
+    pub struct SignalData {
+        pub samples: Vec<Option<super::SignalValue>>,
+    }
 }
 
-pub struct Servos {
+#[derive(Default, Debug)]
+pub struct ServosValue {
     pub left_servo: i32,
     pub right_servo: i32,
     pub rear_servo: i32,
@@ -12,8 +18,9 @@ pub struct Servos {
     pub eng_servo: i32,
 }
 
+#[derive(Default)]
 pub struct Recording {
-    pub signals: BTreeMap<String, Signal>,
-    pub servos: Vec<Option<Servos>>,
+    pub signals: BTreeMap<String, rows::SignalData>,
+    pub servos: Vec<Option<ServosValue>>,
     pub step_count: usize,
 }
