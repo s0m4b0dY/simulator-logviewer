@@ -90,7 +90,7 @@ impl SimulatorFileLogParser {
         */
 
         fn parse_key_value(key_value: &str) -> Result<(&str, f64), String> {
-            let (key, value) = key_value.split_once(":").ok_or("The : not found")?;
+            let (key, value) = key_value.split_once(":").ok_or_else(|| "The : not found")?;
             let numeric_value = value
                 .trim()
                 .parse::<f64>()
@@ -149,8 +149,8 @@ impl SimulatorFileLogParser {
             // "manual 0 - left_servo: 0"
             let left_servo_str = servos
                 .next()
-                .ok_or("Not found the left_servo part".to_owned())?;
-            let (_, right_part) = left_servo_str.split_once("- ").ok_or(format!(
+                .ok_or_else(|| "Not found the left_servo part".to_owned())?;
+            let (_, right_part) = left_servo_str.split_once("- ").ok_or_else(|| format!(
                 "Havent found the - symbol in the {}",
                 left_servo_str
             ))?;
