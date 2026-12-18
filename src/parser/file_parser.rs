@@ -170,6 +170,8 @@ impl SimulatorFileLogParser {
                 println!("Found begin step: {}", buffer);
                 return Ok(SkipResult::NEWSTEP);
             }
+
+            buffer.clear();
         }
 
         Ok(SkipResult::EOF)
