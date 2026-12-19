@@ -21,16 +21,7 @@ impl SimulatorLogParser for SimulatorFileLogParser {
 
         while let Some(next_block) = self.parse_next_block(reader)? {
             println!("Parsed another step struct {:#?}", next_block);
-            recording.step_count += 1;
-            recording.servos.push(next_block.servos);
-            next_block.signals.into_iter().for_each(|e| {
-                recording
-                    .signals
-                    .entry(e.0)
-                    .or_insert(SignalData::default())
-                    .samples
-                    .push(e.1)
-            });
+            Self::merge_new_step_block(&mut recording, next_block);
         }
 
         Ok(recording)
@@ -45,6 +36,36 @@ enum SkipResult {
 impl SimulatorFileLogParser {
     pub fn new() -> Self {
         Self {}
+    }
+
+    fn merge_new_step_block(recording: &mut crate::data_types::Recording, next_block: StepStruct) {
+        recording.servos.push(next_block.servos);
+        let step_count = recording.step_count;
+
+        let make_empty_signal_data = move || {
+            let mut signal_data = SignalData::default();
+            signal_data.samples.resize(step_count, None);
+            signal_data
+        };
+
+        next_block.signals.into_iter().for_each(|e| {
+            recording
+                .signals
+                .entry(e.0)
+                .or_insert(make_empty_signal_data())
+                .samples
+                .push(e.1)
+        });
+
+        let prev_step_count = recording.step_count;
+
+        recording.step_count += 1;
+
+        recording
+            .signals
+            .iter_mut()
+            .filter(|v| v.1.samples.len() == prev_step_count)
+            .for_each(|v| v.1.samples.resize(recording.step_count, None));
     }
 
     fn parse_next_block<T: std::io::prelude::BufRead>(
@@ -79,6 +100,60 @@ impl SimulatorFileLogParser {
         Ok(None)
     }
 
+    fn parse_key_value<T: std::str::FromStr>(key_value: &str) -> Result<(&str, T), String> {
+        let (key, value) = key_value.split_once(":").ok_or_else(|| "The : not found")?;
+        let numeric_value = value
+            .trim()
+            .parse::<T>()
+            .map_err(|_| format!("Failed to parse numeric value: {}", value))?;
+
+        Ok((key, numeric_value))
+    }
+
+    fn parse_vector(vector: &str) -> Result<(&str, Vec<f64>), String> {
+        let (key, vec_components_str) = vector.split_once(":").ok_or("Separator : not found")?;
+
+        let mut components: Vec<f64> = vec![0.0; 3];
+
+        let components_str: Vec<&str> = vec_components_str.split(",").collect();
+
+        if components_str.len() != 3 {
+            return Err("Vector has not enough components".to_owned());
+        }
+
+        for (i, &current_component) in components_str.iter().enumerate() {
+            components[i] = current_component
+                .trim()
+                .parse::<f64>()
+                .map_err(|_| "Failed to parse the number in vector component".to_owned())?;
+        }
+
+        Ok((key, components))
+    }
+
+    fn parse_servos(line: &str) -> Result<ServosValue, String> {
+        let mut servos = ServosValue::default();
+        let servos_components_str: Vec<&str> = line.split(",").collect(); // [manual 1 - left_servo: 653, right_servo: 347, rear_servo: 653, tail_servo: 0, eng_servo: 0]
+
+        if servos_components_str.len() != 5 {
+            return Err("Not enough components for the servo".to_owned());
+        }
+
+        let left_servo_key_value_str = servos_components_str[0] // left_servo: 653
+            .split_once("-")
+            .ok_or("Not found - in the left_servo part")?
+            .1
+            .trim();
+
+        (_, servos.left_servo) = Self::parse_key_value::<i32>(left_servo_key_value_str)?;
+        (_, servos.right_servo) = Self::parse_key_value::<i32>(servos_components_str[1].trim())?;
+        (_, servos.rear_servo) = Self::parse_key_value::<i32>(servos_components_str[2].trim())?;
+        (_, servos.tail_servo) = Self::parse_key_value::<i32>(servos_components_str[3].trim())?;
+        (_, servos.eng_servo) = Self::parse_key_value::<i32>(servos_components_str[4].trim())?;
+
+        Ok(servos)
+    }
+
     fn parse_block_line(
         &mut self,
         step_struct: &mut StepStruct,
@@ -89,72 +164,30 @@ impl SimulatorFileLogParser {
         [2026-12-17 14:10:15.989] [debug] [thread 293749] [: ] manual 1 - left_servo: 653, right_servo: 347, rear_servo: 653, tail_servo: 0, eng_servo: 0
         */
 
-        fn parse_key_value(key_value: &str) -> Result<(&str, f64), String> {
-            let (key, value) = key_value.split_once(":").ok_or_else(|| "The : not found")?;
-            let numeric_value = value
-                .trim()
-                .parse::<f64>()
-                .map_err(|_| format!("Failed to parse numeric value: {}", value))?;
-
-            Ok((key, numeric_value))
-        }
-
         println!("Got line {}", buffer);
-        let unprefixed_it = buffer.trim().splitn(2, "[: ] ");
-        if unprefixed_it.clone().count() != 2 {
-            return Err("Like skipped because no splitter found".to_owned());
-        }
+        let (_, unprefixed) = buffer
+            .trim()
+            .split_once("[: ] ")
+            .ok_or("Havent found the [: ] part")?;
 
-        let unprefixed = unprefixed_it.last().unwrap();
-
-        let comma_splitted = unprefixed.split(",");
         let comma_count = unprefixed.chars().filter(|c| *c == ',').count();
 
         println!("comma_count {}", comma_count);
 
         if comma_count == 0 {
-            let (key, value) = parse_key_value(unprefixed)?;
+            let (key, value) = Self::parse_key_value::<f64>(unprefixed)?;
             step_struct
                 .signals
                 .entry(key.to_owned())
                 .or_insert(Some(vec![value]));
         } else if comma_count == 2 {
-            if let Some((key, vec_components_str)) = unprefixed.split_once(":") {
-                let mut components: Vec<Option<f64>> = vec![None; 3];
-
-                let mut values_it = vec_components_str.split(",");
-
-                for i in 0..components.len() {
-                    if let Some(value) = values_it.next() {
-                        if let Ok(component) = value.parse::<f64>() {
-                            components[i] = Some(component);
-                        }
-                    } else {
-                        println!("Vector exhausted to early: {}", vec_components_str);
-                    }
-                }
-
-                if components.iter().any(Option::is_none) {
-                    return Err("Not all vector components were found".to_owned());
-                }
-
-                step_struct
-                    .signals
-                    .entry(key.to_owned())
-                    .or_insert(Some(components.iter().map(|v| v.unwrap()).collect()));
-            }
+            let (key, value) = Self::parse_vector(unprefixed)?;
+            step_struct
+                .signals
+                .entry(key.to_owned())
+                .or_insert(Some(value));
         } else if comma_count == 4 {
-            let mut servos = unprefixed.split(",");
-
-            // "manual 0 - left_servo: 0"
-            let left_servo_str = servos
-                .next()
-                .ok_or_else(|| "Not found the left_servo part".to_owned())?;
-            let (_, right_part) = left_servo_str.split_once("- ").ok_or_else(|| format!(
-                "Havent found the - symbol in the {}",
-                left_servo_str
-            ))?;
-            println!("right_part: {}", right_part); // TODO: finish servos parsing
+            step_struct.servos = Some(Self::parse_servos(unprefixed)?);
         };
 
         Ok(())
