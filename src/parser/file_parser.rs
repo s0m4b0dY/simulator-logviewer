@@ -6,7 +6,7 @@ use super::parser::SimulatorLogParser;
 
 #[derive(Default, Debug)]
 struct StepStruct {
-    signals: BTreeMap<String, Option<SignalValue>>,
+    signals: BTreeMap<String, SignalValue>,
     servos: Option<ServosValue>,
 }
 
@@ -42,9 +42,10 @@ impl SimulatorFileLogParser {
         recording.servos.push(next_block.servos);
         let step_count = recording.step_count;
 
-        let make_empty_signal_data = move || {
+        let make_empty_signal_data = move |components_count: u16| {
             let mut signal_data = SignalData::default();
             signal_data.samples.resize(step_count, None);
+            signal_data.components = components_count;
             signal_data
         };
 
@@ -52,9 +53,9 @@ impl SimulatorFileLogParser {
             recording
                 .signals
                 .entry(e.0)
-                .or_insert(make_empty_signal_data())
+                .or_insert(make_empty_signal_data(e.1.len() as u16))
                 .samples
-                .push(e.1)
+                .push(Some(e.1))
         });
 
         let prev_step_count = recording.step_count;
@@ -179,13 +180,13 @@ impl SimulatorFileLogParser {
             step_struct
                 .signals
                 .entry(key.to_owned())
-                .or_insert(Some(vec![value]));
+                .or_insert(vec![value]);
         } else if comma_count == 2 {
             let (key, value) = Self::parse_vector(unprefixed)?;
             step_struct
                 .signals
                 .entry(key.to_owned())
-                .or_insert(Some(value));
+                .or_insert(value);
         } else if comma_count == 4 {
             step_struct.servos = Some(Self::parse_servos(unprefixed)?);
         };

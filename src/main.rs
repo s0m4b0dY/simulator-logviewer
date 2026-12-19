@@ -16,7 +16,7 @@ fn main() {
     let mut recs = parser::file_parser::SimulatorFileLogParser::new();
 
     let file_path =
-        PathBuf::from_str("/home/hryapusek/work/rust/simulator-logviewer/testlog.txt").unwrap();
+        PathBuf::from_str("/home/hryapusek/work/rust/simulator-logviewer/log copy.txt").unwrap();
 
     let mut reader = BufReader::new(File::open(&file_path).unwrap());
 

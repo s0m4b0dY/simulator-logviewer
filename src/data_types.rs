@@ -5,6 +5,7 @@ pub type SignalValue = Vec<f64>;
 pub mod rows {
     #[derive(Default, Debug)]
     pub struct SignalData {
+        pub components: u16,
         pub samples: Vec<Option<super::SignalValue>>,
     }
 }

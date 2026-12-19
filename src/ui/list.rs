@@ -23,7 +23,7 @@ impl SelectableList {
                 let is_selected = self.selected.contains(&idx);
 
                 // `selectable_label` highlights the row when `is_selected` is true
-                if ui.selectable_label(is_selected, item).clicked() {
+                if ui.selectable_label(is_selected, format!("{}. {}", idx, item)).clicked() {
                     if is_selected {
                         self.selected.retain(|&x| x != idx);
                     } else if self.selected.len() < self.max_selected {
