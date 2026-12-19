@@ -1,23 +1,35 @@
-use std::{fs::File, io::{self, BufReader}, path::Path};
+mod app;
+mod data_types;
+mod parser;
+mod ui;
+
+use std::{
+    fs::File,
+    io::BufReader,
+    path::{Path, PathBuf},
+    str::FromStr,
+};
 
 use crate::parser::parser::SimulatorLogParser;
 
-mod data_types;
-mod parser;
-
-fn main() -> io::Result<()> {
+fn main() {
     let mut recs = parser::file_parser::SimulatorFileLogParser::new();
 
-    let file = "/home/hryapusek/work/rust/simulator-logviewer/testlog.txt";
+    let file_path =
+        PathBuf::from_str("/home/hryapusek/work/rust/simulator-logviewer/testlog.txt").unwrap();
 
-    let mut reader = BufReader::new(File::open(file)?);
+    let mut reader = BufReader::new(File::open(&file_path).unwrap());
 
-    if let Ok(rec) = recs.parse(&mut reader) {
-        println!("rec: {:#?}", rec);
-        println!("rec.step_count: {}", rec.step_count);
-    } else {
-        println!("Nope, parse failed",);
-    }
+    let rec = recs.parse(&mut reader).expect("Nope, parse failed");
+    println!("rec: {:#?}", rec);
+    println!("rec.step_count: {}", rec.step_count);
 
-    Ok(())
+    let app = Box::new(app::AppState::new(rec, file_path));
+
+    eframe::run_native(
+        "LogViewer",
+        eframe::NativeOptions::default(),
+        Box::new(|_| Ok(app)),
+    )
+    .unwrap()
 }
