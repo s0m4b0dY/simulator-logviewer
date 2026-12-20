@@ -1,4 +1,5 @@
 use std::{
+    collections::BTreeMap,
     fs::File,
     io::{self, BufReader},
     path::{Path, PathBuf},
@@ -25,6 +26,7 @@ struct Document {
     has_servos: bool,
     show_servos: bool,
     servo_channels: [bool; 5],
+    signal_components: BTreeMap<String, Vec<bool>>,
 }
 
 impl Document {
@@ -35,6 +37,13 @@ impl Document {
             signals.select_first();
         }
 
+        // Each signal has its own persistent component selection.
+        let signal_components = recording
+            .signals
+            .iter()
+            .map(|(name, signal)| (name.clone(), vec![true; signal.components]))
+            .collect();
+
         Self {
             timeline: StepWindow::new(recording.step_count),
             path,
@@ -43,6 +52,7 @@ impl Document {
             has_servos,
             show_servos: has_servos,
             servo_channels: [true; 5],
+            signal_components,
         }
     }
 
@@ -86,8 +96,11 @@ impl Document {
                 }
 
                 for name in self.signals.selected_items() {
-                    if let Some(signal) = self.recording.signals.get(name) {
-                        chart::draw_signal(ui, name, signal, range.clone());
+                    if let (Some(signal), Some(visible)) = (
+                        self.recording.signals.get(name),
+                        self.signal_components.get_mut(name),
+                    ) {
+                        chart::draw_signal(ui, name, signal, visible, range.clone());
                     }
                 }
             });

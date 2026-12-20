@@ -17,20 +17,42 @@ fn color(index: usize) -> Color32 {
     COLORS[index % COLORS.len()]
 }
 
-pub fn draw_signal(ui: &mut egui::Ui, name: &str, signal: &SignalData, range: Range<usize>) {
+pub fn draw_signal(
+    ui: &mut egui::Ui,
+    name: &str,
+    signal: &SignalData,
+    visible: &mut [bool],
+    range: Range<usize>,
+) {
+    debug_assert_eq!(signal.components, visible.len());
+
     ui.push_id(("signal", name), |ui| {
         ui.heading(name);
         ui.horizontal_wrapped(|ui| {
-            for component in 0..signal.components {
-                ui.label(
-                    RichText::new(component_name(component, signal.components))
-                        .color(color(component)),
-                );
+            if signal.components == 1 {
+                ui.label(RichText::new(component_name(0, 1)).color(color(0)));
+            } else {
+                for (component, enabled) in visible.iter_mut().enumerate() {
+                    ui.checkbox(
+                        enabled,
+                        RichText::new(component_name(component, signal.components))
+                            .color(color(component)),
+                    );
+                }
             }
         });
 
-        draw_plot(ui, range.clone(), |plot_ui| {
-            for component in 0..signal.components {
+        if visible.iter().all(|&enabled| !enabled) {
+            ui.label("Выберите хотя бы один компонент");
+            return;
+        }
+
+        draw_plot(ui, |plot_ui| {
+            for (component, &enabled) in visible.iter().enumerate() {
+                if !enabled {
+                    continue;
+                }
+
                 let series_name = if signal.components == 1 {
                     name.to_owned()
                 } else {
@@ -87,7 +109,7 @@ pub fn draw_servos(
             return;
         }
 
-        draw_plot(ui, range.clone(), |plot_ui| {
+        draw_plot(ui, |plot_ui| {
             for (index, channel) in ServoChannel::ALL.into_iter().enumerate() {
                 if visible[index] {
                     draw_series(
@@ -107,12 +129,10 @@ pub fn draw_servos(
 
 fn draw_plot(
     ui: &mut egui::Ui,
-    range: Range<usize>,
     draw: impl FnOnce(&mut PlotUi<'_>),
 ) {
     // All graphs share the same horizontal step window. Only their Y scales
     // are determined from the visible data. The timeline is the navigation UI.
-    let x_range = range.start as f64 + 0.5..=range.end as f64 + 0.5;
     Plot::new("chart")
         .height(250.0)
         .link_cursor(egui::Id::unique("recording_step_cursor"), [true, false])
@@ -128,8 +148,6 @@ fn draw_plot(
             _ => None,
         })
         .show(ui, |plot_ui| {
-            // plot_ui.set_plot_bounds_x(x_range);
-            // plot_ui.set_auto_bounds([false, true]);
             draw(plot_ui);
         });
     ui.add_space(12.0);
