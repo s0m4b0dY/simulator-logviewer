@@ -1,35 +1,28 @@
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 mod app;
 mod data_types;
 mod parser;
 mod ui;
 
-use std::{
-    fs::File,
-    io::BufReader,
-    path::{Path, PathBuf},
-    str::FromStr,
-};
+use std::path::PathBuf;
 
-use crate::parser::parser::SimulatorLogParser;
+use eframe::egui;
 
-fn main() {
-    let mut recs = parser::file_parser::SimulatorFileLogParser::new();
+fn main() -> eframe::Result<()> {
+    // Optional CLI argument also supports dropping a file onto the executable.
+    let initial_path = std::env::args_os().nth(1).map(PathBuf::from);
 
-    let file_path =
-        PathBuf::from_str("/home/hryapusek/work/rust/simulator-logviewer/log copy.txt").unwrap();
-
-    let mut reader = BufReader::new(File::open(&file_path).unwrap());
-
-    let rec = recs.parse(&mut reader).expect("Nope, parse failed");
-    println!("rec: {:#?}", rec);
-    println!("rec.step_count: {}", rec.step_count);
-
-    let app = Box::new(app::AppState::new(rec, file_path));
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_inner_size([1280.0, 800.0])
+            .with_min_inner_size([760.0, 480.0]),
+        ..Default::default()
+    };
 
     eframe::run_native(
         "LogViewer",
-        eframe::NativeOptions::default(),
-        Box::new(|_| Ok(app)),
+        options,
+        Box::new(move |cc| Ok(Box::new(app::AppState::new(&cc.egui_ctx, initial_path)))),
     )
-    .unwrap()
 }

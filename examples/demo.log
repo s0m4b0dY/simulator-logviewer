@@ -1,0 +1,67 @@
+[2026-01-01 12:00:00.010] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.010] [debug] [thread 1] [: ] temperature: 20.333
+[2026-01-01 12:00:00.010] [debug] [thread 1] [: ] vector: 0.10, -0.05, 1
+[2026-01-01 12:00:00.010] [debug] [thread 1] [: ] manual 1 - left_servo: 101, right_servo: 109, rear_servo: 121, tail_servo: 81, eng_servo: 95
+[2026-01-01 12:00:00.010] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.020] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.020] [debug] [thread 1] [: ] temperature: 20.667
+[2026-01-01 12:00:00.020] [debug] [thread 1] [: ] vector: 0.20, -0.10, 2
+[2026-01-01 12:00:00.020] [debug] [thread 1] [: ] manual 2 - left_servo: 102, right_servo: 108, rear_servo: 122, tail_servo: 80, eng_servo: 96
+[2026-01-01 12:00:00.020] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.030] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.030] [debug] [thread 1] [: ] temperature: 21.000
+[2026-01-01 12:00:00.030] [debug] [thread 1] [: ] vector: 0.30, -0.15, 0
+[2026-01-01 12:00:00.030] [debug] [thread 1] [: ] manual 3 - left_servo: 103, right_servo: 107, rear_servo: 123, tail_servo: 81, eng_servo: 96
+[2026-01-01 12:00:00.030] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.040] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.040] [debug] [thread 1] [: ] temperature: 21.333
+[2026-01-01 12:00:00.040] [debug] [thread 1] [: ] vector: 0.40, -0.20, 1
+[2026-01-01 12:00:00.040] [debug] [thread 1] [: ] late_signal: 8
+[2026-01-01 12:00:00.040] [debug] [thread 1] [: ] manual 4 - left_servo: 104, right_servo: 106, rear_servo: 120, tail_servo: 80, eng_servo: 97
+[2026-01-01 12:00:00.040] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.050] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.050] [debug] [thread 1] [: ] temperature: 21.667
+[2026-01-01 12:00:00.050] [debug] [thread 1] [: ] vector: 0.50, -0.25, 2
+[2026-01-01 12:00:00.050] [debug] [thread 1] [: ] late_signal: 10
+[2026-01-01 12:00:00.050] [debug] [thread 1] [: ] manual 5 - left_servo: 105, right_servo: 105, rear_servo: 121, tail_servo: 81, eng_servo: 97
+[2026-01-01 12:00:00.050] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.060] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.060] [debug] [thread 1] [: ] vector: 0.60, -0.30, 0
+[2026-01-01 12:00:00.060] [debug] [thread 1] [: ] late_signal: 12
+[2026-01-01 12:00:00.060] [debug] [thread 1] [: ] manual 6 - left_servo: 106, right_servo: 104, rear_servo: 122, tail_servo: 80, eng_servo: 98
+[2026-01-01 12:00:00.060] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.070] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.070] [debug] [thread 1] [: ] temperature: 22.333
+[2026-01-01 12:00:00.070] [debug] [thread 1] [: ] vector: 0.70, -0.35, 1
+[2026-01-01 12:00:00.070] [debug] [thread 1] [: ] late_signal: 14
+[2026-01-01 12:00:00.070] [debug] [thread 1] [: ] manual 7 - left_servo: 107, right_servo: 103, rear_servo: 123, tail_servo: 81, eng_servo: 98
+[2026-01-01 12:00:00.070] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.080] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.080] [debug] [thread 1] [: ] temperature: 22.667
+[2026-01-01 12:00:00.080] [debug] [thread 1] [: ] vector: 0.80, -0.40, 2
+[2026-01-01 12:00:00.080] [debug] [thread 1] [: ] late_signal: 16
+[2026-01-01 12:00:00.080] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.090] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.090] [debug] [thread 1] [: ] temperature: 23.000
+[2026-01-01 12:00:00.090] [debug] [thread 1] [: ] vector: 0.90, -0.45, 0
+[2026-01-01 12:00:00.090] [debug] [thread 1] [: ] late_signal: 18
+[2026-01-01 12:00:00.090] [debug] [thread 1] [: ] manual 9 - left_servo: 109, right_servo: 101, rear_servo: 121, tail_servo: 81, eng_servo: 99
+[2026-01-01 12:00:00.090] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.100] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.100] [debug] [thread 1] [: ] temperature: 23.333
+[2026-01-01 12:00:00.100] [debug] [thread 1] [: ] vector: 1.00, -0.50, 1
+[2026-01-01 12:00:00.100] [debug] [thread 1] [: ] late_signal: 20
+[2026-01-01 12:00:00.100] [debug] [thread 1] [: ] manual 10 - left_servo: 110, right_servo: 100, rear_servo: 122, tail_servo: 80, eng_servo: 100
+[2026-01-01 12:00:00.100] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.110] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.110] [debug] [thread 1] [: ] temperature: 23.667
+[2026-01-01 12:00:00.110] [debug] [thread 1] [: ] vector: 1.10, -0.55, 2
+[2026-01-01 12:00:00.110] [debug] [thread 1] [: ] late_signal: 22
+[2026-01-01 12:00:00.110] [debug] [thread 1] [: ] manual 11 - left_servo: 111, right_servo: 99, rear_servo: 123, tail_servo: 81, eng_servo: 100
+[2026-01-01 12:00:00.110] [debug] [thread 1] [: ] END STEP
+[2026-01-01 12:00:00.120] [debug] [thread 1] [: ] BEGIN STEP
+[2026-01-01 12:00:00.120] [debug] [thread 1] [: ] temperature: 24.000
+[2026-01-01 12:00:00.120] [debug] [thread 1] [: ] vector: 1.20, -0.60, 0
+[2026-01-01 12:00:00.120] [debug] [thread 1] [: ] late_signal: 24
+[2026-01-01 12:00:00.120] [debug] [thread 1] [: ] manual 12 - left_servo: 112, right_servo: 98, rear_servo: 120, tail_servo: 80, eng_servo: 101
+[2026-01-01 12:00:00.120] [debug] [thread 1] [: ] END STEP
